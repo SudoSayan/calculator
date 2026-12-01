@@ -1,0 +1,409 @@
+:root {
+  --bg: #0f1218;
+  --surface: #171b24;
+  --surface-elevated: #1e2430;
+  --surface-hover: #272f3f;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f3f6fc;
+  --text-muted: #93a0b8;
+  --accent: #4f8cff;
+  --accent-hover: #679cff;
+  --accent-text: #ffffff;
+  --op-bg: #232b3b;
+  --op-text: #7fb0ff;
+  --sci-bg: #1a202c;
+  --num-bg: #222836;
+  --danger-bg: #362028;
+  --danger-text: #ff7b8a;
+  --toggle-active: #2a3e63;
+  --error: #ff6b7a;
+  --shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="light"] {
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --surface-elevated: #f5f7fb;
+  --surface-hover: #e6ebf4;
+  --border: rgba(15, 23, 42, 0.09);
+  --text: #121826;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-text: #ffffff;
+  --op-bg: #e8f0fe;
+  --op-text: #1d4ed8;
+  --sci-bg: #f1f5f9;
+  --num-bg: #ffffff;
+  --danger-bg: #fee2e2;
+  --danger-text: #dc2626;
+  --toggle-active: #dbeafe;
+  --error: #dc2626;
+  --shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at top, rgba(79, 140, 255, 0.12), transparent 55%), var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.app-shell {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  max-width: 100%;
+}
+
+.calculator-card {
+  width: min(440px, 100vw - 32px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.header-left,
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.angle-switch {
+  display: inline-flex;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2px;
+}
+
+.mode-pill {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 5px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mode-pill.active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.memory-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--toggle-active);
+  color: var(--op-text);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.icon-btn,
+.text-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover,
+.text-btn:hover,
+.icon-btn[aria-expanded="true"] {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.display-panel {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.display-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 18px;
+  gap: 8px;
+}
+
+.status-indicators {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--op-text);
+  letter-spacing: 0.04em;
+}
+
+.error-banner {
+  font-size: 0.74rem;
+  color: var(--error);
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.expression-wrap {
+  width: 100%;
+}
+
+.expression-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 1.05rem;
+  text-align: right;
+  padding: 2px 0;
+}
+
+.expression-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.55;
+}
+
+.result-output {
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 2rem;
+  font-weight: 600;
+  text-align: right;
+  color: var(--text);
+  line-height: 1.2;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+
+.result-output.is-preview {
+  color: var(--text-muted);
+}
+
+.memory-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.mem-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 6px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mem-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.key {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  height: 46px;
+  font-size: 0.96rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text);
+  background: var(--sci-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: transform 0.06s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.key:hover {
+  background: var(--surface-hover);
+}
+
+.key:active {
+  transform: scale(0.96);
+}
+
+.key-num {
+  background: var(--num-bg);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.key-op {
+  background: var(--op-bg);
+  color: var(--op-text);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.key-sci {
+  font-size: 0.88rem;
+}
+
+.key-util {
+  color: var(--text-muted);
+}
+
+.key-danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  font-weight: 600;
+}
+
+.key-toggle[aria-pressed="true"] {
+  background: var(--toggle-active);
+  color: var(--op-text);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+.key-eq {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: transparent;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.key-eq:hover {
+  background: var(--accent-hover);
+}
+
+.history-panel {
+  width: 280px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 620px;
+}
+
+.history-panel.collapsed {
+  display: none;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.history-header h2 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.history-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-empty {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin: 12px 0;
+  text-align: center;
+}
+
+.history-item {
+  width: 100%;
+  text-align: right;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background 0.15s ease;
+}
+
+.history-item:hover {
+  background: var(--surface-hover);
+}
+
+.history-expr {
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.history-res {
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (max-width: 780px) {
+  .app-shell {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .history-panel {
+    width: min(440px, 100vw - 32px);
+    max-height: 280px;
+  }
+}

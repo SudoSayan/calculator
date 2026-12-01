@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scientific Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calculator-card" aria-label="Scientific Calculator">
+      <header class="calc-header">
+        <div class="header-left">
+          <div class="angle-switch" role="group" aria-label="Angle unit">
+            <button type="button" class="mode-pill active" data-angle="DEG" aria-pressed="true">DEG</button>
+            <button type="button" class="mode-pill" data-angle="RAD" aria-pressed="false">RAD</button>
+            <button type="button" class="mode-pill" data-angle="GRAD" aria-pressed="false">GRAD</button>
+          </div>
+          <span id="memory-badge" class="memory-badge hidden" title="Stored in memory">M</span>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="history-toggle" class="icon-btn" title="Toggle History (H)" aria-label="Toggle History" aria-expanded="false">
+            History
+          </button>
+          <button type="button" id="theme-toggle" class="icon-btn" title="Toggle Light/Dark Theme" aria-label="Toggle Light or Dark Theme">
+            Light
+          </button>
+        </div>
+      </header>
+
+      <section class="display-panel" aria-live="polite">
+        <div class="display-meta">
+          <span id="status-indicators" class="status-indicators"></span>
+          <span id="error-banner" class="error-banner" role="alert"></span>
+        </div>
+        <div class="expression-wrap">
+          <input
+            id="expression-input"
+            class="expression-input"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="0"
+            aria-label="Mathematical expression"
+          />
+        </div>
+        <div id="result-output" class="result-output">0</div>
+      </section>
+
+      <section class="memory-row" role="group" aria-label="Memory functions">
+        <button type="button" class="mem-btn" data-mem="MC" title="Memory Clear">MC</button>
+        <button type="button" class="mem-btn" data-mem="MR" title="Memory Recall">MR</button>
+        <button type="button" class="mem-btn" data-mem="M+" title="Memory Add">M+</button>
+        <button type="button" class="mem-btn" data-mem="M-" title="Memory Subtract">M-</button>
+        <button type="button" class="mem-btn" data-mem="MS" title="Memory Store">MS</button>
+      </section>
+
+      <section class="keypad" role="group" aria-label="Calculator keypad">
+        <!-- Row 1: Modifiers, Constants, Clear -->
+        <button type="button" id="btn-2nd" class="key key-toggle" data-action="toggle-2nd" aria-pressed="false">2nd</button>
+        <button type="button" id="btn-hyp" class="key key-toggle" data-action="toggle-hyp" aria-pressed="false">HYP</button>
+        <button type="button" class="key key-sci" data-insert="π" title="Pi (p)">π</button>
+        <button type="button" class="key key-sci" data-insert="e" title="Euler's number">e</button>
+        <button type="button" class="key key-danger" data-action="clear-all" title="Clear All (Esc)">AC</button>
+
+        <!-- Row 2: Powers, Roots, Factorial, Backspace -->
+        <button type="button" class="key key-sci" data-fn-primary="sq" data-fn-secondary="sqrt" data-label-primary="x²" data-label-secondary="√x">x²</button>
+        <button type="button" class="key key-sci" data-fn-primary="cube" data-fn-secondary="cbrt" data-label-primary="x³" data-label-secondary="∛x">x³</button>
+        <button type="button" class="key key-sci" data-fn-primary="pow" data-fn-secondary="root" data-label-primary="xʸ" data-label-secondary="ʸ√x">xʸ</button>
+        <button type="button" class="key key-sci" data-fn-primary="fact" data-fn-secondary="nCr" data-label-primary="n!" data-label-secondary="nCr">n!</button>
+        <button type="button" class="key key-util" data-action="backspace" title="Backspace">⌫</button>
+
+        <!-- Row 3: Trig & Logarithms -->
+        <button type="button" class="key key-sci" data-trig="sin">sin</button>
+        <button type="button" class="key key-sci" data-trig="cos">cos</button>
+        <button type="button" class="key key-sci" data-trig="tan">tan</button>
+        <button type="button" class="key key-sci" data-fn-primary="ln" data-fn-secondary="exp" data-label-primary="ln" data-label-secondary="eˣ">ln</button>
+        <button type="button" class="key key-sci" data-fn-primary="log" data-fn-secondary="pow10" data-label-primary="log" data-label-secondary="10ˣ">log</button>
+
+        <!-- Row 4: Grouping, Percent/nPr, Modulo, Divide -->
+        <button type="button" class="key key-sci" data-insert="(">(</button>
+        <button type="button" class="key key-sci" data-insert=")">)</button>
+        <button type="button" class="key key-sci" data-fn-primary="percent" data-fn-secondary="nPr" data-label-primary="%" data-label-secondary="nPr">%</button>
+        <button type="button" class="key key-sci" data-insert=" mod ">mod</button>
+        <button type="button" class="key key-op" data-insert="÷" aria-label="Divide">÷</button>
+
+        <!-- Row 5: 7 8 9 1/x * -->
+        <button type="button" class="key key-num" data-insert="7">7</button>
+        <button type="button" class="key key-num" data-insert="8">8</button>
+        <button type="button" class="key key-num" data-insert="9">9</button>
+        <button type="button" class="key key-sci" data-fn-primary="inv" data-fn-secondary="abs" data-label-primary="1/x" data-label-secondary="|x|">1/x</button>
+        <button type="button" class="key key-op" data-insert="×" aria-label="Multiply">×</button>
+
+        <!-- Row 6: 4 5 6 EXP - -->
+        <button type="button" class="key key-num" data-insert="4">4</button>
+        <button type="button" class="key key-num" data-insert="5">5</button>
+        <button type="button" class="key key-num" data-insert="6">6</button>
+        <button type="button" class="key key-sci" data-action="exp-notation" title="Scientific notation (e.g. 1.5e3)">EXP</button>
+        <button type="button" class="key key-op" data-insert="−" aria-label="Subtract">−</button>
+
+        <!-- Row 7: 1 2 3 Ans + -->
+        <button type="button" class="key key-num" data-insert="1">1</button>
+        <button type="button" class="key key-num" data-insert="2">2</button>
+        <button type="button" class="key key-num" data-insert="3">3</button>
+        <button type="button" class="key key-sci" data-insert="Ans" title="Previous answer">Ans</button>
+        <button type="button" class="key key-op" data-insert="+" aria-label="Add">+</button>
+
+        <!-- Row 8: +/- 0 . , = -->
+        <button type="button" class="key key-num" data-action="negate" title="Toggle sign">±</button>
+        <button type="button" class="key key-num" data-insert="0">0</button>
+        <button type="button" class="key key-num" data-insert=".">.</button>
+        <button type="button" class="key key-sci" data-insert=", " title="Argument separator">,</button>
+        <button type="button" class="key key-eq" data-action="evaluate" title="Evaluate (Enter)">=</button>
+      </section>
+    </section>
+
+    <aside id="history-panel" class="history-panel collapsed" aria-label="Calculation History">
+      <div class="history-header">
+        <h2>History</h2>
+        <button type="button" id="clear-history" class="text-btn">Clear</button>
+      </div>
+      <div id="history-list" class="history-list">
+        <p class="history-empty">No calculations yet.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="calculator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
